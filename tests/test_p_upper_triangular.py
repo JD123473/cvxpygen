@@ -1,9 +1,6 @@
 import cvxpy as cp 
 import numpy as np 
 
-import sys
-sys.path.append('../')
-
 from cvxpygen import cpg
 
 def test_p_upper_v1():
