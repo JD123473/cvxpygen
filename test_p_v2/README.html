@@ -212,7 +212,7 @@
   </div>
   <span class="topbar-date">
   Copyright 2021-2026 Maximilian Schaller and the CVXPYgen contributors. Licensed under the Apache License, Version 2.0
-  <br>Generated on December 09, 2026 at 22:12:26
+  <br>Generated on December 09, 2026 at 22:43:55
   </span>
 </header>
 
@@ -371,16 +371,16 @@ typedef struct {
         <div class="file-path-badge">c/include/cpg_solve.h</div>
         <p>Contains function prototypes. Relevant for the C interface:</p>
         <pre><code>// Update user-defined parameter values
-void cpg_update_H_matrix(cpg_int idx, cpg_float value);
-void cpg_update_initial_state(cpg_int idx, cpg_float value);
-void cpg_update_reference_state(cpg_int idx, cpg_float value);
+void v2__cpg_update_H_matrix(cpg_int idx, cpg_float value);
+void v2__cpg_update_initial_state(cpg_int idx, cpg_float value);
+void v2__cpg_update_reference_state(cpg_int idx, cpg_float value);
 
 // Solve via canonicalization, canonical solve, retrieval
-void cpg_solve();
+void v2__cpg_solve();
 
 // Update solver settings
-void cpg_set_solver_default_settings();
-void cpg_set_solver_&lt;setting_name&gt;(&lt;setting_type&gt; &lt;setting_name&gt;_new);
+void v2__cpg_set_solver_default_settings();
+void v2__cpg_set_solver_&lt;setting_name&gt;(&lt;setting_type&gt; &lt;setting_name&gt;_new);
 ...</code></pre>
         <p>Here <code>&lt;setting_name&gt;</code> and <code>&lt;setting_type&gt;</code> are placeholders for
            the name and type of the solver setting to be updated, respectively. Available settings: <code>normalize</code>, <code>scale</code>, <code>adaptive_scale</code>, <code>rho_x</code>, <code>max_iters</code>, <code>eps_abs</code>, <code>eps_rel</code>, <code>eps_infeas</code>, <code>alpha</code>, <code>time_limit_secs</code>, <code>verbose</code>, <code>warm_start</code>, <code>acceleration_lookback</code>, <code>acceleration_interval</code>, <code>write_data_filename</code>, <code>log_csv_filename</code>.</p>
@@ -522,12 +522,12 @@ test_p_v2/c/include/*
 test_p_v2/c/solver_code/*</code></pre>
         <p>In your project's top-level <code>CMakeLists.txt</code>, add:</p>
         <pre><code>add_subdirectory(&lt;subdir&gt;)
-include_directories(... ${cpg_include})</code></pre>
+include_directories(... ${v2__cpg_include})</code></pre>
         <p>where <code>...</code> is a placeholder for your existing include directories and
-           the list of include directories of the generated code <code>${cpg_include}</code>
+           the list of include directories of the generated code <code>${v2__cpg_include}</code>
            is exposed by <code>test_p_v2/c/CMakeLists.txt</code>.
-           Add <code>${cpg_head}</code> and
-           <code>${cpg_src}</code> to any targets that use the generated code.
+           Add <code>${v2__cpg_head}</code> and
+           <code>${v2__cpg_src}</code> to any targets that use the generated code.
       </div>
     </section>
 
